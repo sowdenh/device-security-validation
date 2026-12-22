@@ -42,10 +42,10 @@ On Linux or macOS, use `python3` and `.venv/bin/python` instead.
 
 ## See the first version fail
 
-The `baseline` tag marks the version with the weaknesses still in it.
+Commit `495083a` is the first version, with the weaknesses still in it.
 
 ```
-git checkout baseline -- device
+git checkout 495083a -- device
 .venv\Scripts\python -m pytest
 git checkout main -- device
 ```
