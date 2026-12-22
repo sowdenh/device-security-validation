@@ -1,0 +1,1057 @@
+{
+  "run_at": "2026-12-22 21:13 UTC",
+  "python": "3.13.18",
+  "system": "Linux",
+  "tests": {
+    "tests/test_accounts.py::test_correct_login_is_accepted": {
+      "outcome": "passed",
+      "kind": "function",
+      "requirements": [
+        "SEC-01"
+      ],
+      "checks": "The right name and password open a session with the right role."
+    },
+    "tests/test_accounts.py::test_disabling_a_user_ends_their_access_at_once": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-07"
+      ],
+      "checks": "A user who is already logged in loses access when the account is disabled."
+    },
+    "tests/test_accounts.py::test_every_role_against_every_command[marcus-maintainer]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-06"
+      ],
+      "checks": "Each role is refused every command that is not on its list."
+    },
+    "tests/test_accounts.py::test_every_role_against_every_command[olivia-operator]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-06"
+      ],
+      "checks": "Each role is refused every command that is not on its list."
+    },
+    "tests/test_accounts.py::test_every_role_against_every_command[vera-viewer]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-06"
+      ],
+      "checks": "Each role is refused every command that is not on its list."
+    },
+    "tests/test_accounts.py::test_failed_login_ends_the_earlier_session": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-01"
+      ],
+      "checks": "A failed attempt to switch user does not leave the old user logged in."
+    },
+    "tests/test_accounts.py::test_idle_session_expires": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-05"
+      ],
+      "checks": "A session survives 300 idle seconds and ends at 301."
+    },
+    "tests/test_accounts.py::test_lockout_lasts_five_minutes": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-03"
+      ],
+      "checks": "The account is still locked at 299 seconds and open at 300."
+    },
+    "tests/test_accounts.py::test_lockout_starts_at_the_fifth_failure": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-03"
+      ],
+      "checks": "After 4 failures the right password works. After 5 it does not."
+    },
+    "tests/test_accounts.py::test_login_errors_do_not_reveal_accounts": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-04"
+      ],
+      "checks": "Wrong name, wrong password, disabled and locked accounts all look the same."
+    },
+    "tests/test_accounts.py::test_nothing_works_before_login[disable_user]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-01"
+      ],
+      "checks": "Every command is refused until someone logs in."
+    },
+    "tests/test_accounts.py::test_nothing_works_before_login[read_log]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-01"
+      ],
+      "checks": "Every command is refused until someone logs in."
+    },
+    "tests/test_accounts.py::test_nothing_works_before_login[set_azimuth]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-01"
+      ],
+      "checks": "Every command is refused until someone logs in."
+    },
+    "tests/test_accounts.py::test_nothing_works_before_login[set_speed]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-01"
+      ],
+      "checks": "Every command is refused until someone logs in."
+    },
+    "tests/test_accounts.py::test_nothing_works_before_login[status]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-01"
+      ],
+      "checks": "Every command is refused until someone logs in."
+    },
+    "tests/test_accounts.py::test_nothing_works_before_login[stop]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-01"
+      ],
+      "checks": "Every command is refused until someone logs in."
+    },
+    "tests/test_accounts.py::test_nothing_works_before_login[update_firmware]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-01"
+      ],
+      "checks": "Every command is refused until someone logs in."
+    },
+    "tests/test_accounts.py::test_passwords_are_not_stored": {
+      "outcome": "passed",
+      "kind": "function",
+      "requirements": [
+        "SEC-02"
+      ],
+      "checks": "Stored files hold salted hashes: no password, and no two hashes alike."
+    },
+    "tests/test_accounts.py::test_reconnecting_does_not_avoid_lockout": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-03"
+      ],
+      "checks": "An attacker who opens a new connection for every guess is still locked out."
+    },
+    "tests/test_accounts.py::test_restarting_does_not_avoid_lockout": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-03"
+      ],
+      "checks": "Switching the device off and on does not clear the failure count."
+    },
+    "tests/test_accounts.py::test_shortest_password": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-02"
+      ],
+      "checks": "11 characters is too short and 12 is accepted."
+    },
+    "tests/test_accounts.py::test_unknown_commands_are_refused[]": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-06"
+      ],
+      "checks": "Internal names and made-up commands cannot be reached from outside."
+    },
+    "tests/test_accounts.py::test_unknown_commands_are_refused[__init__]": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-06"
+      ],
+      "checks": "Internal names and made-up commands cannot be reached from outside."
+    },
+    "tests/test_accounts.py::test_unknown_commands_are_refused[_do_status]": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-06"
+      ],
+      "checks": "Internal names and made-up commands cannot be reached from outside."
+    },
+    "tests/test_accounts.py::test_unknown_commands_are_refused[open_case]": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-06"
+      ],
+      "checks": "Internal names and made-up commands cannot be reached from outside."
+    },
+    "tests/test_accounts.py::test_unknown_commands_are_refused[reboot]": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-06"
+      ],
+      "checks": "Internal names and made-up commands cannot be reached from outside."
+    },
+    "tests/test_channel.py::test_any_flipped_bit_is_noticed": {
+      "outcome": "passed",
+      "kind": "fault",
+      "requirements": [
+        "SEC-09"
+      ],
+      "checks": "Flipping one bit in any byte of a record makes the device hang up."
+    },
+    "tests/test_channel.py::test_impostor_device_is_noticed": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-10"
+      ],
+      "checks": "A client refuses a device that cannot prove the identity it expects."
+    },
+    "tests/test_channel.py::test_lost_record_is_noticed": {
+      "outcome": "passed",
+      "kind": "fault",
+      "requirements": [
+        "SEC-09"
+      ],
+      "checks": "If one record goes missing, the next one is refused."
+    },
+    "tests/test_channel.py::test_missing_or_garbled_signature_is_refused[7]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-08"
+      ],
+      "checks": "A command without a usable signature is refused."
+    },
+    "tests/test_channel.py::test_missing_or_garbled_signature_is_refused[None]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-08"
+      ],
+      "checks": "A command without a usable signature is refused."
+    },
+    "tests/test_channel.py::test_missing_or_garbled_signature_is_refused[]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-08"
+      ],
+      "checks": "A command without a usable signature is refused."
+    },
+    "tests/test_channel.py::test_missing_or_garbled_signature_is_refused[signature4]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-08"
+      ],
+      "checks": "A command without a usable signature is refused."
+    },
+    "tests/test_channel.py::test_missing_or_garbled_signature_is_refused[signature5]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-08"
+      ],
+      "checks": "A command without a usable signature is refused."
+    },
+    "tests/test_channel.py::test_missing_or_garbled_signature_is_refused[zz]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-08"
+      ],
+      "checks": "A command without a usable signature is refused."
+    },
+    "tests/test_channel.py::test_replayed_record_is_refused": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-09"
+      ],
+      "checks": "Sending a captured record again makes the device hang up."
+    },
+    "tests/test_channel.py::test_signature_cannot_be_used_twice": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-08"
+      ],
+      "checks": "A signed command is refused later in its session and in another session."
+    },
+    "tests/test_channel.py::test_signature_does_not_fit_another_command": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-08"
+      ],
+      "checks": "A signature for 10 degrees cannot be reused for 200 degrees."
+    },
+    "tests/test_channel.py::test_swapped_key_in_handshake_is_noticed": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-10"
+      ],
+      "checks": "Someone in the middle cannot swap in their own key."
+    },
+    "tests/test_channel.py::test_weak_client_key_is_refused": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-10"
+      ],
+      "checks": "An all-zero key, which would make the shared secret predictable, is refused."
+    },
+    "tests/test_channel.py::test_wiretap_sees_no_secrets": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-09"
+      ],
+      "checks": "Captured traffic contains no name, password, command or value."
+    },
+    "tests/test_channel.py::test_wrong_signing_key_is_refused": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-08"
+      ],
+      "checks": "A stolen password is not enough: commands also need the user's key."
+    },
+    "tests/test_commands.py::test_azimuth_accepted[0.001]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Values inside the limits are accepted."
+    },
+    "tests/test_commands.py::test_azimuth_accepted[0]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Values inside the limits are accepted."
+    },
+    "tests/test_commands.py::test_azimuth_accepted[180]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Values inside the limits are accepted."
+    },
+    "tests/test_commands.py::test_azimuth_accepted[359.999]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Values inside the limits are accepted."
+    },
+    "tests/test_commands.py::test_azimuth_not_a_real_number[-inf]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Not-a-number, infinity, true/false, text and lists never move the device."
+    },
+    "tests/test_commands.py::test_azimuth_not_a_real_number[90]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Not-a-number, infinity, true/false, text and lists never move the device."
+    },
+    "tests/test_commands.py::test_azimuth_not_a_real_number[None]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Not-a-number, infinity, true/false, text and lists never move the device."
+    },
+    "tests/test_commands.py::test_azimuth_not_a_real_number[True]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Not-a-number, infinity, true/false, text and lists never move the device."
+    },
+    "tests/test_commands.py::test_azimuth_not_a_real_number[[90]]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Not-a-number, infinity, true/false, text and lists never move the device."
+    },
+    "tests/test_commands.py::test_azimuth_not_a_real_number[inf]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Not-a-number, infinity, true/false, text and lists never move the device."
+    },
+    "tests/test_commands.py::test_azimuth_not_a_real_number[nan]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Not-a-number, infinity, true/false, text and lists never move the device."
+    },
+    "tests/test_commands.py::test_azimuth_out_of_range[-0.001]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Values just outside the limits, and far outside, are refused."
+    },
+    "tests/test_commands.py::test_azimuth_out_of_range[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Values just outside the limits, and far outside, are refused."
+    },
+    "tests/test_commands.py::test_azimuth_out_of_range[1e+308]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Values just outside the limits, and far outside, are refused."
+    },
+    "tests/test_commands.py::test_azimuth_out_of_range[360]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Values just outside the limits, and far outside, are refused."
+    },
+    "tests/test_commands.py::test_malformed_handshake_is_refused_cleanly[0]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "A malformed first message makes the device hang up without failing."
+    },
+    "tests/test_commands.py::test_malformed_handshake_is_refused_cleanly[1]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "A malformed first message makes the device hang up without failing."
+    },
+    "tests/test_commands.py::test_malformed_handshake_is_refused_cleanly[2]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "A malformed first message makes the device hang up without failing."
+    },
+    "tests/test_commands.py::test_malformed_handshake_is_refused_cleanly[3]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "A malformed first message makes the device hang up without failing."
+    },
+    "tests/test_commands.py::test_malformed_handshake_is_refused_cleanly[4]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "A malformed first message makes the device hang up without failing."
+    },
+    "tests/test_commands.py::test_malformed_request_is_refused_cleanly[a list]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "A malformed request gets an error reply, and the connection still works."
+    },
+    "tests/test_commands.py::test_malformed_request_is_refused_cleanly[args is a list]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "A malformed request gets an error reply, and the connection still works."
+    },
+    "tests/test_commands.py::test_malformed_request_is_refused_cleanly[command is a number]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "A malformed request gets an error reply, and the connection still works."
+    },
+    "tests/test_commands.py::test_malformed_request_is_refused_cleanly[deeply nested]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "A malformed request gets an error reply, and the connection still works."
+    },
+    "tests/test_commands.py::test_malformed_request_is_refused_cleanly[empty]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "A malformed request gets an error reply, and the connection still works."
+    },
+    "tests/test_commands.py::test_malformed_request_is_refused_cleanly[half a character]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "A malformed request gets an error reply, and the connection still works."
+    },
+    "tests/test_commands.py::test_malformed_request_is_refused_cleanly[login without a name]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "A malformed request gets an error reply, and the connection still works."
+    },
+    "tests/test_commands.py::test_malformed_request_is_refused_cleanly[name is a list]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "A malformed request gets an error reply, and the connection still works."
+    },
+    "tests/test_commands.py::test_malformed_request_is_refused_cleanly[no command]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "A malformed request gets an error reply, and the connection still works."
+    },
+    "tests/test_commands.py::test_malformed_request_is_refused_cleanly[not json]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "A malformed request gets an error reply, and the connection still works."
+    },
+    "tests/test_commands.py::test_nested_arguments_never_crash_the_device[10000]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "Arguments nested to any depth get an error reply, not a failure."
+    },
+    "tests/test_commands.py::test_nested_arguments_never_crash_the_device[1000]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "Arguments nested to any depth get an error reply, not a failure."
+    },
+    "tests/test_commands.py::test_nested_arguments_never_crash_the_device[100]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "Arguments nested to any depth get an error reply, not a failure."
+    },
+    "tests/test_commands.py::test_nested_arguments_never_crash_the_device[2000]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "Arguments nested to any depth get an error reply, not a failure."
+    },
+    "tests/test_commands.py::test_nested_arguments_never_crash_the_device[45000]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "Arguments nested to any depth get an error reply, not a failure."
+    },
+    "tests/test_commands.py::test_nested_arguments_never_crash_the_device[5000]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "Arguments nested to any depth get an error reply, not a failure."
+    },
+    "tests/test_commands.py::test_nested_arguments_never_crash_the_device[500]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "Arguments nested to any depth get an error reply, not a failure."
+    },
+    "tests/test_commands.py::test_nested_arguments_never_crash_the_device[900]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "Arguments nested to any depth get an error reply, not a failure."
+    },
+    "tests/test_commands.py::test_random_messages_never_crash_the_device": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-12"
+      ],
+      "checks": "2,000 randomly damaged requests (fixed seed) get a reply every time."
+    },
+    "tests/test_commands.py::test_speed_limits[0.099-False]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Speed is accepted from 0.1 to 10 and refused just outside."
+    },
+    "tests/test_commands.py::test_speed_limits[0.1-True]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Speed is accepted from 0.1 to 10 and refused just outside."
+    },
+    "tests/test_commands.py::test_speed_limits[10-True]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Speed is accepted from 0.1 to 10 and refused just outside."
+    },
+    "tests/test_commands.py::test_speed_limits[10.001-False]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-11"
+      ],
+      "checks": "Speed is accepted from 0.1 to 10 and refused just outside."
+    },
+    "tests/test_firmware.py::test_altered_update_is_refused[image]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-13"
+      ],
+      "checks": "A package that was changed or signed by anyone else is refused."
+    },
+    "tests/test_firmware.py::test_altered_update_is_refused[missing]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-13"
+      ],
+      "checks": "A package that was changed or signed by anyone else is refused."
+    },
+    "tests/test_firmware.py::test_altered_update_is_refused[other signer]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-13"
+      ],
+      "checks": "A package that was changed or signed by anyone else is refused."
+    },
+    "tests/test_firmware.py::test_altered_update_is_refused[signature]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-13"
+      ],
+      "checks": "A package that was changed or signed by anyone else is refused."
+    },
+    "tests/test_firmware.py::test_altered_update_is_refused[text]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-13"
+      ],
+      "checks": "A package that was changed or signed by anyone else is refused."
+    },
+    "tests/test_firmware.py::test_altered_update_is_refused[version]": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-13"
+      ],
+      "checks": "A package that was changed or signed by anyone else is refused."
+    },
+    "tests/test_firmware.py::test_damaged_firmware_starts_in_recovery[altered]": {
+      "outcome": "passed",
+      "kind": "fault",
+      "requirements": [
+        "SEC-13"
+      ],
+      "checks": "Damaged stored firmware is not used, and a good update repairs the device."
+    },
+    "tests/test_firmware.py::test_damaged_firmware_starts_in_recovery[cut short]": {
+      "outcome": "passed",
+      "kind": "fault",
+      "requirements": [
+        "SEC-13"
+      ],
+      "checks": "Damaged stored firmware is not used, and a good update repairs the device."
+    },
+    "tests/test_firmware.py::test_damaged_firmware_starts_in_recovery[deleted]": {
+      "outcome": "passed",
+      "kind": "fault",
+      "requirements": [
+        "SEC-13"
+      ],
+      "checks": "Damaged stored firmware is not used, and a good update repairs the device."
+    },
+    "tests/test_firmware.py::test_genuine_update_is_installed": {
+      "outcome": "passed",
+      "kind": "function",
+      "requirements": [
+        "SEC-13"
+      ],
+      "checks": "A newer package signed by the vendor installs and survives a restart."
+    },
+    "tests/test_firmware.py::test_image_size_limits[0-False]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-13"
+      ],
+      "checks": "Images from 1 byte to 32 KB are accepted, even when signed."
+    },
+    "tests/test_firmware.py::test_image_size_limits[1-True]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-13"
+      ],
+      "checks": "Images from 1 byte to 32 KB are accepted, even when signed."
+    },
+    "tests/test_firmware.py::test_image_size_limits[32768-True]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-13"
+      ],
+      "checks": "Images from 1 byte to 32 KB are accepted, even when signed."
+    },
+    "tests/test_firmware.py::test_image_size_limits[32769-False]": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-13"
+      ],
+      "checks": "Images from 1 byte to 32 KB are accepted, even when signed."
+    },
+    "tests/test_firmware.py::test_interrupted_update_keeps_old_firmware[swap]": {
+      "outcome": "passed",
+      "kind": "fault",
+      "requirements": [
+        "SEC-15"
+      ],
+      "checks": "If saving fails partway, the device still runs and restarts on the old version."
+    },
+    "tests/test_firmware.py::test_interrupted_update_keeps_old_firmware[write]": {
+      "outcome": "passed",
+      "kind": "fault",
+      "requirements": [
+        "SEC-15"
+      ],
+      "checks": "If saving fails partway, the device still runs and restarts on the old version."
+    },
+    "tests/test_firmware.py::test_older_firmware_copied_into_storage_is_refused": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-14"
+      ],
+      "checks": "Copying old genuine firmware straight into storage leads to recovery mode."
+    },
+    "tests/test_firmware.py::test_older_firmware_is_refused": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-14"
+      ],
+      "checks": "Genuine but older firmware, which may have known holes, is refused."
+    },
+    "tests/test_firmware.py::test_same_version_can_be_reinstalled": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-14"
+      ],
+      "checks": "The current version is allowed, so a repair does not need a new release."
+    },
+    "tests/test_server.py::test_client_that_vanishes_midway_does_no_harm": {
+      "outcome": "passed",
+      "kind": "fault",
+      "requirements": [
+        "SEC-12",
+        "SEC-20"
+      ],
+      "checks": "A connection cut partway through a message does not affect the next client."
+    },
+    "tests/test_server.py::test_listens_on_this_computer_only": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-20"
+      ],
+      "checks": "The server is bound to 127.0.0.1, so other computers cannot reach it."
+    },
+    "tests/test_server.py::test_oversized_message_is_refused_before_reading_it": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-20"
+      ],
+      "checks": "A length over the limit ends the connection straight away."
+    },
+    "tests/test_server.py::test_oversized_messages_are_logged": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-18"
+      ],
+      "checks": "Scanners send bytes that look like a huge length. The log shows it."
+    },
+    "tests/test_server.py::test_silent_connections_are_dropped": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-20"
+      ],
+      "checks": "Connections that fill every slot and say nothing are dropped after the time limit."
+    },
+    "tests/test_server.py::test_works_over_a_real_connection": {
+      "outcome": "passed",
+      "kind": "function",
+      "requirements": [
+        "SEC-20"
+      ],
+      "checks": "A client can log in and send commands over TCP."
+    },
+    "tests/test_storage.py::test_burst_of_refusals_raises_an_alert": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-19"
+      ],
+      "checks": "Four refusals in a minute stay quiet. The fifth raises an alert."
+    },
+    "tests/test_storage.py::test_changed_log_is_noticed[cut_end]": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-18"
+      ],
+      "checks": "Editing, removing or reordering entries raises an alert at the next start."
+    },
+    "tests/test_storage.py::test_changed_log_is_noticed[edit]": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-18"
+      ],
+      "checks": "Editing, removing or reordering entries raises an alert at the next start."
+    },
+    "tests/test_storage.py::test_changed_log_is_noticed[remove_all]": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-18"
+      ],
+      "checks": "Editing, removing or reordering entries raises an alert at the next start."
+    },
+    "tests/test_storage.py::test_changed_log_is_noticed[remove_middle]": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-18"
+      ],
+      "checks": "Editing, removing or reordering entries raises an alert at the next start."
+    },
+    "tests/test_storage.py::test_changed_log_is_noticed[swap_two]": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-18"
+      ],
+      "checks": "Editing, removing or reordering entries raises an alert at the next start."
+    },
+    "tests/test_storage.py::test_damaged_settings_lock_the_device[cut short-keys.bin]": {
+      "outcome": "passed",
+      "kind": "fault",
+      "requirements": [
+        "SEC-21"
+      ],
+      "checks": "Damaged settings or keys never lead to a device that half works."
+    },
+    "tests/test_storage.py::test_damaged_settings_lock_the_device[cut short-state.json]": {
+      "outcome": "passed",
+      "kind": "fault",
+      "requirements": [
+        "SEC-21"
+      ],
+      "checks": "Damaged settings or keys never lead to a device that half works."
+    },
+    "tests/test_storage.py::test_damaged_settings_lock_the_device[deleted-keys.bin]": {
+      "outcome": "passed",
+      "kind": "fault",
+      "requirements": [
+        "SEC-21"
+      ],
+      "checks": "Damaged settings or keys never lead to a device that half works."
+    },
+    "tests/test_storage.py::test_damaged_settings_lock_the_device[deleted-state.json]": {
+      "outcome": "passed",
+      "kind": "fault",
+      "requirements": [
+        "SEC-21"
+      ],
+      "checks": "Damaged settings or keys never lead to a device that half works."
+    },
+    "tests/test_storage.py::test_damaged_settings_lock_the_device[empty-keys.bin]": {
+      "outcome": "passed",
+      "kind": "fault",
+      "requirements": [
+        "SEC-21"
+      ],
+      "checks": "Damaged settings or keys never lead to a device that half works."
+    },
+    "tests/test_storage.py::test_damaged_settings_lock_the_device[empty-state.json]": {
+      "outcome": "passed",
+      "kind": "fault",
+      "requirements": [
+        "SEC-21"
+      ],
+      "checks": "Damaged settings or keys never lead to a device that half works."
+    },
+    "tests/test_storage.py::test_edited_settings_lock_the_device": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-21"
+      ],
+      "checks": "Someone who edits stored settings to promote a user gets a locked device."
+    },
+    "tests/test_storage.py::test_keys_are_encrypted_and_never_shown": {
+      "outcome": "passed",
+      "kind": "function",
+      "requirements": [
+        "SEC-16"
+      ],
+      "checks": "No key appears in any stored file, printed object or log entry."
+    },
+    "tests/test_storage.py::test_log_does_not_grow_forever": {
+      "outcome": "known issue",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-22"
+      ],
+      "checks": "A flood of junk connections cannot fill the device's storage."
+    },
+    "tests/test_storage.py::test_opening_the_case_erases_keys": {
+      "outcome": "passed",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-17"
+      ],
+      "checks": "Opening the case stops movement, ends sessions and erases the keys for good."
+    },
+    "tests/test_storage.py::test_power_loss_while_logging_is_not_an_attack": {
+      "outcome": "passed",
+      "kind": "fault",
+      "requirements": [
+        "SEC-18"
+      ],
+      "checks": "A half-written last entry is dropped without raising a false alert."
+    },
+    "tests/test_storage.py::test_restoring_an_old_copy_is_noticed": {
+      "outcome": "known issue",
+      "kind": "abuse",
+      "requirements": [
+        "SEC-23"
+      ],
+      "checks": "Putting back a complete old copy of storage does not undo a disabled account."
+    },
+    "tests/test_storage.py::test_security_events_are_logged": {
+      "outcome": "passed",
+      "kind": "function",
+      "requirements": [
+        "SEC-18"
+      ],
+      "checks": "Logins, refusals and commands are all in the log, without passwords."
+    },
+    "tests/test_storage.py::test_slow_refusals_do_not_raise_an_alert": {
+      "outcome": "passed",
+      "kind": "boundary",
+      "requirements": [
+        "SEC-19"
+      ],
+      "checks": "Refusals spread out over time are treated as ordinary mistakes."
+    },
+    "tests/test_storage.py::test_wrong_passphrase_locks_the_device": {
+      "outcome": "passed",
+      "kind": "negative",
+      "requirements": [
+        "SEC-16",
+        "SEC-21"
+      ],
+      "checks": "The wrong passphrase leaves the device locked, not partly working."
+    }
+  }
+}

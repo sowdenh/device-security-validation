@@ -1,0 +1,66 @@
+{
+  "Password check": {
+    "test": "test_accounts.py::test_login_errors_do_not_reveal_accounts",
+    "noticed": true
+  },
+  "Account lockout": {
+    "test": "test_accounts.py::test_reconnecting_does_not_avoid_lockout",
+    "noticed": true
+  },
+  "Idle time limit": {
+    "test": "test_accounts.py::test_idle_session_expires",
+    "noticed": true
+  },
+  "Role permissions": {
+    "test": "test_accounts.py::test_every_role_against_every_command",
+    "noticed": true
+  },
+  "Disabled accounts": {
+    "test": "test_accounts.py::test_disabling_a_user_ends_their_access_at_once",
+    "noticed": true
+  },
+  "Command signatures": {
+    "test": "test_channel.py::test_wrong_signing_key_is_refused",
+    "noticed": true
+  },
+  "Record integrity check": {
+    "test": "test_channel.py::test_any_flipped_bit_is_noticed",
+    "noticed": true
+  },
+  "Command value limits": {
+    "test": "test_commands.py::test_azimuth_out_of_range",
+    "noticed": true
+  },
+  "Firmware signature": {
+    "test": "test_firmware.py::test_altered_update_is_refused",
+    "noticed": true
+  },
+  "Firmware rollback check": {
+    "test": "test_firmware.py::test_older_firmware_is_refused",
+    "noticed": true
+  },
+  "Safe file replacement": {
+    "test": "test_firmware.py::test_interrupted_update_keeps_old_firmware",
+    "noticed": true
+  },
+  "Key erasure on tamper": {
+    "test": "test_storage.py::test_opening_the_case_erases_keys",
+    "noticed": true
+  },
+  "Seal on stored settings": {
+    "test": "test_storage.py::test_edited_settings_lock_the_device",
+    "noticed": true
+  },
+  "Security log check": {
+    "test": "test_storage.py::test_changed_log_is_noticed",
+    "noticed": true
+  },
+  "Intrusion alerts": {
+    "test": "test_storage.py::test_burst_of_refusals_raises_an_alert",
+    "noticed": true
+  },
+  "Message size limit": {
+    "test": "test_server.py::test_oversized_message_is_refused_before_reading_it",
+    "noticed": true
+  }
+}

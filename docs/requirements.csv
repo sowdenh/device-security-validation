@@ -1,0 +1,24 @@
+id,area,requirement
+SEC-01,Authentication,The device shall refuse every command until a user logs in with the correct name and password.
+SEC-02,Authentication,"The device shall store passwords only as salted scrypt hashes, and refuse passwords under 12 characters."
+SEC-03,Authentication,"The device shall lock an account for 5 minutes after 5 failed logins in a row, across connections and restarts."
+SEC-04,Authentication,The device shall give the same reply to every failed login.
+SEC-05,Authentication,The device shall end a session after more than 5 idle minutes.
+SEC-06,Authorization,"The device shall permit each role only its listed commands, and refuse everything else."
+SEC-07,Authorization,"The device shall stop a disabled user at once, even in a session already open."
+SEC-08,Authorization,"The device shall act only on commands signed with the user's own key, and accept each signature once."
+SEC-09,Encryption,"The device shall encrypt all traffic after the handshake, and hang up on altered, repeated or missing records."
+SEC-10,Encryption,"The device shall prove its identity to clients, and refuse weak handshake keys."
+SEC-11,Safe operation,The device shall act only on real numbers within the stated limits.
+SEC-12,Safe operation,The device shall refuse malformed input without failing.
+SEC-13,Secure boot,"The device shall run only firmware signed by the vendor, and start in recovery mode otherwise."
+SEC-14,Secure boot,The device shall refuse firmware older than the newest version installed.
+SEC-15,Secure boot,The device shall keep its working firmware if an update is interrupted.
+SEC-16,Key management,"The device shall encrypt stored keys, and never show a key in a file, reply or log."
+SEC-17,Anti-tamper,The device shall erase its keys and stop working when its case is opened.
+SEC-18,Intrusion detection,"The device shall log security events, and detect any change to the log made while it is off."
+SEC-19,Intrusion detection,The device shall raise an alert at 5 refused requests within a minute.
+SEC-20,Attack surface,"The device shall listen on one local port, and limit message size, connections and silent time."
+SEC-21,Anti-tamper,The device shall refuse to start if its stored settings or keys were changed.
+SEC-22,Intrusion detection,The device shall limit how much storage its security log can use.
+SEC-23,Anti-tamper,The device shall detect an old copy of its storage being put back.
