@@ -3,6 +3,7 @@
 Each message is a 4-byte length followed by that many bytes.
 """
 
+import os
 import socket
 import socketserver
 import threading
@@ -13,6 +14,10 @@ from .errors import DeviceUnavailable
 HOST = "127.0.0.1"
 MAX_CONNECTIONS = 8
 TIMEOUT_SECONDS = 30
+
+
+class MessageTooLong(Exception):
+    pass
 
 
 def read_exactly(connection: socket.socket, count: int) -> bytes | None:
@@ -27,8 +32,10 @@ def read_exactly(connection: socket.socket, count: int) -> bytes | None:
 
 def read_message(connection: socket.socket) -> bytes | None:
     header = read_exactly(connection, 4)
-    if header is None or int.from_bytes(header) > MAX_MESSAGE_BYTES:
+    if header is None:
         return None
+    if int.from_bytes(header) > MAX_MESSAGE_BYTES:
+        raise MessageTooLong
     return read_exactly(connection, int.from_bytes(header))
 
 
@@ -48,6 +55,8 @@ class _Handler(socketserver.BaseRequestHandler):
                 if reply is None:
                     return
                 write_message(self.request, reply)
+        except MessageTooLong:
+            self.server.device.refused("message too long")
         except (OSError, DeviceUnavailable):
             pass  # the client left, stalled, or the device is not in service
         finally:
@@ -56,6 +65,7 @@ class _Handler(socketserver.BaseRequestHandler):
 
 class DeviceServer(socketserver.ThreadingTCPServer):
     daemon_threads = True
+    allow_reuse_address = os.name == "posix"  # lets a restart reuse the port at once
 
     def __init__(self, device: Device, port: int = 0, timeout_seconds: float = TIMEOUT_SECONDS):
         self.device, self.timeout_seconds = device, timeout_seconds

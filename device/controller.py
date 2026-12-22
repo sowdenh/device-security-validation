@@ -7,7 +7,7 @@ from pathlib import Path
 
 from . import commands, firmware, messages, policy
 from .audit import AuditLog, IntrusionMonitor
-from .auth import LOGIN_FAILED, MAX_FAILURES, Accounts
+from .auth import Accounts
 from .channel import device_handshake
 from .errors import DeviceError, DeviceUnavailable, IntegrityError
 from .files import load_sealed, save_sealed, write_atomically
@@ -93,9 +93,12 @@ class Device:
         self.record("alert", text)
 
     def refused(self, event: str, detail: str = "") -> None:
-        self.record(event, detail)
-        if self._monitor.refused(self.clock()):
-            self._alert("many refused requests in a short time")
+        with self._lock:
+            if self.mode in (LOCKED, TAMPERED):
+                return
+            self.record(event, detail)
+            if self._monitor.refused(self.clock()):
+                self._alert("many refused requests in a short time")
 
     # Physical events
 
@@ -178,8 +181,7 @@ class Connection:
     def __init__(self, device: Device, lock: threading.RLock):
         self._device, self._lock = device, lock
         self._channel = None
-        self._user = self._role = None
-        self._failures = 0
+        self._user = None
         self._last_active = device.clock()
         self.closed = False
 
@@ -247,7 +249,8 @@ class Connection:
         except DeviceError:
             device.refused("bad signature", self._user)
             raise
-        if not policy.allowed(self._role, command):
+        # Looked up for every command, so a disabled user is stopped at once.
+        if not policy.allowed(device.accounts.role(self._user), command):
             device.refused("not permitted", self._user)
             raise DeviceError("not permitted")
         result = device.run(command, args)
@@ -261,14 +264,10 @@ class Connection:
         if not isinstance(name, str) or not isinstance(password, str):
             raise DeviceError("malformed message")
         try:
-            if self._failures >= MAX_FAILURES:
-                raise DeviceError(LOGIN_FAILED)
-            self._device.accounts.check_login(name, password)
+            self._device.accounts.check_login(name, password, self._device.clock())
         except DeviceError:
-            self._failures += 1
             self._device.refused("login failed")
             raise
-        self._failures = 0
-        self._user, self._role = name, self._device.accounts.role(name)
+        self._user = name
         self._device.record("login", name)
-        return {"role": self._role}
+        return {"role": self._device.accounts.role(name)}

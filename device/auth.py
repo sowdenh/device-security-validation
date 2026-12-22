@@ -8,11 +8,15 @@ from .errors import DeviceError
 
 MIN_PASSWORD_LENGTH = 12
 MAX_FAILURES = 5
+LOCKOUT_SECONDS = 300
 LOGIN_FAILED = "login failed"  # one message for every cause
 
 
 def hash_password(password: str, salt: bytes) -> str:
-    return hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1).hex()
+    # "surrogatepass" because JSON text can hold half a character, which
+    # ordinary encoding refuses.
+    data = password.encode("utf-8", "surrogatepass")
+    return hashlib.scrypt(data, salt=salt, n=2**14, r=8, p=1).hex()
 
 
 class Accounts:
@@ -31,16 +35,24 @@ class Accounts:
             "role": role,
             "signing_key": signing_key.hex(),
             "enabled": True,
+            "failures": 0,
+            "locked_until": 0,
         }
 
-    def check_login(self, name: str, password: str) -> None:
+    def check_login(self, name: str, password: str, now: float) -> None:
         user = self._users.get(name)
-        # Hash even for unknown names, so the reply takes about as long.
+        # Hash even for unknown or locked names, so the reply takes about as long.
         salt = bytes.fromhex(user["salt"]) if user else bytes(16)
         expected = user["password_hash"] if user else ""
         matches = hmac.compare_digest(hash_password(password, salt), expected)
-        if not (user and matches and user["enabled"]):
-            raise DeviceError(LOGIN_FAILED)
+        if user and now >= user["locked_until"]:
+            if matches and user["enabled"]:
+                user["failures"] = 0
+                return
+            user["failures"] += 1
+            if user["failures"] >= MAX_FAILURES:
+                user["failures"], user["locked_until"] = 0, now + LOCKOUT_SECONDS
+        raise DeviceError(LOGIN_FAILED)
 
     def role(self, name: str) -> str | None:
         """The user's role right now, or None if the account is disabled."""

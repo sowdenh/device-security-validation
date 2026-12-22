@@ -1,7 +1,9 @@
 """Sets up a made-up device on this computer, then uses and misuses it."""
 
+import argparse
 import shutil
 import threading
+import time
 from pathlib import Path
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -26,7 +28,27 @@ def attempt(label, action):
         print(f"  {label}: REFUSED (the device hung up)")
 
 
+def keep_moving(olivia, device):
+    """Send a command every second, so there is traffic to look at."""
+    print("Turning 5 degrees a second. Press Ctrl+C to stop.")
+    shown = 0
+    try:
+        while True:
+            olivia.command("set_azimuth", degrees=(device.azimuth + 5) % 360)
+            for alert in device.alerts[shown:]:
+                print(f"ALERT: {alert}")
+            shown = len(device.alerts)
+            time.sleep(1)
+    except KeyboardInterrupt:
+        print("Stopped.")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--serve", action="store_true", help="keep running on port 5050 for the manual tests"
+    )
+    serve = parser.parse_args().serve
     shutil.rmtree(FOLDER, ignore_errors=True)
     vendor, attacker = Ed25519PrivateKey.generate(), Ed25519PrivateKey.generate()
     keys = {name: Ed25519PrivateKey.generate() for name in ("olivia", "marcus")}
@@ -38,7 +60,7 @@ def main():
     )
     device = Device(FOLDER, PASSPHRASE)
 
-    with DeviceServer(device) as server:
+    with DeviceServer(device, port=5050 if serve else 0) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         port = server.server_address[1]
         print(f"Device {device.mode} on 127.0.0.1:{port}\n")
@@ -47,6 +69,10 @@ def main():
             made = Client(dial(port)[1], identity)
             made.login(name, PASSWORD, keys[name])
             return made
+
+        if serve:
+            keep_moving(client("olivia"), device)
+            return
 
         print("Olivia, an operator")
         olivia = client("olivia")

@@ -36,7 +36,8 @@ def check_signature(
 
 def _number(args: dict, name: str) -> float:
     value = args.get(name)
-    if not isinstance(value, (int, float)):
+    # bool counts as int in Python, and NaN passes every range check.
+    if type(value) not in (int, float) or value != value:
         raise DeviceError(f"{name} must be a number")
     return value
 

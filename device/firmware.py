@@ -37,4 +37,6 @@ def check_package(package: object, vendor_public: bytes, minimum_version: int) -
         )
     except (InvalidSignature, KeyError, TypeError, ValueError):
         raise DeviceError("firmware rejected") from None
+    if version < minimum_version:  # genuine, but may have known holes
+        raise DeviceError("firmware rejected")
     return version
